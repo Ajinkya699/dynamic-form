@@ -2,7 +2,7 @@ package com.dynamicform.userservice.dto.response;
 
 import java.time.LocalDateTime;
 
-public class UserResponse {
+public class A0001Response {
 
     private Long id;
     private String name;
@@ -10,7 +10,7 @@ public class UserResponse {
     private String role;
     private LocalDateTime createdAt;
 
-    public UserResponse(Long id, String name, String email,
+    public A0001Response(Long id, String name, String email,
                         String role, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
