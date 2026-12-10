@@ -1,7 +1,7 @@
 package com.dynamicform.userservice.controller;
 
-import com.dynamicform.userservice.dto.request.RegisterRequest;
-import com.dynamicform.userservice.dto.response.UserResponse;
+import com.dynamicform.userservice.dto.request.A0001Request;
+import com.dynamicform.userservice.dto.response.A0001Response;
 import com.dynamicform.userservice.service.A0001Service;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -19,10 +19,10 @@ public class A0001Controller {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> registerUser(
-            @Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<A0001Response> registerUser(
+            @Valid @RequestBody A0001Request request) {
 
-        UserResponse response = userService.registerUser(request);
+        A0001Response response = userService.registerUser(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

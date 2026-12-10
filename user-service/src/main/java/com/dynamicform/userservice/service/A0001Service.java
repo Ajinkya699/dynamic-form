@@ -1,9 +1,8 @@
 package com.dynamicform.userservice.service;
 
-import com.dynamicform.userservice.dto.request.RegisterRequest;
-import com.dynamicform.userservice.dto.response.UserResponse;
+import com.dynamicform.userservice.dto.request.A0001Request;
+import com.dynamicform.userservice.dto.response.A0001Response;
 import com.dynamicform.userservice.entity.A0001;
-import com.dynamicform.userservice.repository.A0001Repository;
 import com.dynamicform.userservice.repository.A0001Repository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,7 +21,7 @@ public class A0001Service {
     }
 
     @Transactional
-    public UserResponse registerUser(RegisterRequest request) {
+    public A0001Response registerUser(A0001Request request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already registered");
@@ -37,7 +36,7 @@ public class A0001Service {
 
         A0001 savedUser = userRepository.save(user);
 
-        return new UserResponse(
+        return new A0001Response(
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
