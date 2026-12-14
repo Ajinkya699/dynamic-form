@@ -5,8 +5,9 @@ import com.dynamicform.formservice.dto.response.F0001Response;
 import com.dynamicform.formservice.service.F0001Service;
 
 import jakarta.validation.Valid;
-
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,5 +57,14 @@ public class F0001Controller {
         String ownerEmail = authentication.getName();
 
         return f0001service.getFormById(id, ownerEmail);
+    }
+
+    // GET FORM FOR SUBMISSION
+    @GetMapping("/{id}/submission-details")
+    public F0001Response getFormForSubmission(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        return f0001service.getFormForSubmission(id);
     }
 }
