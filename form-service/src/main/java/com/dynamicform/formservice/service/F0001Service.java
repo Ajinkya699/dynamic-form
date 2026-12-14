@@ -21,6 +21,7 @@ public class F0001Service {
 
     private final F0001Repository formRepository;
 
+
     public F0001Service(F0001Repository formRepository) {
         this.formRepository = formRepository;
     }
@@ -108,7 +109,7 @@ public class F0001Service {
 
                     F0001FieldResponse fieldResponse = new F0001FieldResponse();
 
-                    fieldResponse.setId(field.getF0001().getId());
+                    fieldResponse.setId(field.getFieldId());
                     fieldResponse.setLabel(field.getLabel());
                     fieldResponse.setFieldType(field.getFieldType());
                     fieldResponse.setRequired(field.isRequired());
@@ -124,4 +125,21 @@ public class F0001Service {
 
         return response;
     }
+
+
+    // GET FORM FOR SUBMISSION BY ANY AUTHENTICATED USER
+    @Transactional
+    public F0001Response getFormForSubmission(Long id) {
+
+        F0001 form = formRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Form not found"
+                        )
+                );
+
+        return mapToResponse(form);
+    }
+
 }
