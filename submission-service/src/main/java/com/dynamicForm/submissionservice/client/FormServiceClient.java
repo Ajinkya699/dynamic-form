@@ -1,5 +1,7 @@
 package com.dynamicForm.submissionservice.client;
 
+import com.dynamicForm.submissionservice.dto.response.FormDetailsResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -8,15 +10,21 @@ import org.springframework.web.client.RestClient;
 public class FormServiceClient {
 
     private final RestClient restClient;
+
+    @Value("${services.form-service.url}")
+    private String formServiceUrl;
+
+    @Value("${services.form-service.endpoints.get-form}")
+    private String getFormEndpoint;
     public FormServiceClient(RestClient.Builder builder) {
         this.restClient = builder.build();
     }
-    public String getForm(Long formId, String token) {
+    public FormDetailsResponse getForm(Long formId, String token) {
         return restClient.get()
-                .uri("http://FORM-MANAGEMENT-SERVICE/api/forms/{formId}", formId)
+                .uri(formServiceUrl + getFormEndpoint ,formId)
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .retrieve()
-                .body(String.class);
+                .body(FormDetailsResponse.class);
     }
 
 }
