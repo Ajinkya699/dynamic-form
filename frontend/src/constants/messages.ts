@@ -1,0 +1,16 @@
+export const USER_MESSAGES = {
+    EMPTY_STATE: "No users found",
+    EMPTY_STATE_DESCRIPTION: "Add users to get started.",
+    PAGE_TITLE: "User Management",
+    PAGE_DESCRIPTION: "Manage application users",
+    LOADING: "Loading users...",
+    CREATE_ERROR: "Failed to create user",
+    DIALOG_TITLE: "Create User",
+
+    NAME_LABEL: "Name",
+    EMAIL_LABEL: "Email",
+    PASSWORD_LABEL: "Password",
+    ROLE_LABEL: "Role",
+    CANCEL: "Cancel",
+    CREATE: "Create User",
+};
