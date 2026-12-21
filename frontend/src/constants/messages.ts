@@ -14,3 +14,8 @@ export const USER_MESSAGES = {
     CANCEL: "Cancel",
     CREATE: "Create User",
 };
+
+export const GENERAL={
+    DYNAMIC: "Dynamic Form",
+    LOGIN:"Login"
+}

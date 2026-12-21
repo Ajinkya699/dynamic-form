@@ -9,6 +9,9 @@ import MainLayout from "../../components/layout/MainLayout";
 import { MENU_ITEMS } from "../../constants/menuConfig";
 import DashboardPage from "../../features/dashboard/pages/DashboardPage";
 import UsersPage from "../../features/users/pages/UsersPage";
+import LoginPage from "../../features/auth/pages/LoginPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
 
 function AppRouter() {
   return (
@@ -19,27 +22,31 @@ function AppRouter() {
           element={<Navigate to="/login" replace />}
         />
 
-        <Route
-          path="/login"
-          element={<div>Login Page</div>}
-        />
+        <Route element={<PublicRoute />}>
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
+        </Route>
 
-        <Route element={<MainLayout />}>
-          {MENU_ITEMS.map((item) => (
-            <Route
-              key={item.code}
-              path={item.path}
-              element={
-                item.code === "DASHBOARD" ? (
-                  <DashboardPage />
-                ) : item.code === "USER_MANAGEMENT" ? (
-                  <UsersPage />
-                ) : (
-                  <div>{item.label} Page</div>
-                )
-              }
-            />
-          ))}
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            {MENU_ITEMS.map((item) => (
+              <Route
+                key={item.code}
+                path={item.path}
+                element={
+                  item.code === "DASHBOARD" ? (
+                    <DashboardPage />
+                  ) : item.code === "USER_MANAGEMENT" ? (
+                    <UsersPage />
+                  ) : (
+                    <div>{item.label} Page</div>
+                  )
+                }
+              />
+            ))}
+          </Route>
         </Route>
 
         <Route
