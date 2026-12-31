@@ -15,9 +15,7 @@ import PublicRoute from "./components/PublicRoute";
 
 function AppRouter() {
   return (
-
-      
-    <BrowserRouter>
+      <BrowserRouter>
       <Routes>
         <Route
           path="/"
