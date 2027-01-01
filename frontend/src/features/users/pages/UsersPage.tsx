@@ -9,7 +9,7 @@ import Add from "@mui/icons-material/Add";
 import { USER_MESSAGES } from "../../../constants/messages";
 
 import { useUsers } from "../hooks/useUsers";
-
+import UserList from "../components/UserList";
 import { useState } from "react";
 import CreateUserDialog from "../components/CreateUserDialog";
 
@@ -50,38 +50,11 @@ const UsersPage = () => {
             </Box>
 
             <Paper elevation={2} sx={{ p: 3 }}>
-                {loading && <Typography>Loading users...</Typography>}
-
-                {error && (
-                    <Typography color="error">
-                        {error}
-                    </Typography>
-                )}
-
-                {!loading && users.length === 0 && (
-                    <Box
-                        sx={{
-                            textAlign: "center",
-                            py: 5,
-                        }}
-                    >
-
-                        <People
-                            sx={{ fontSize: 50, color: "text.secondary" }}
-                        />
-
-                        <Typography
-                            variant="h6"
-                            sx={{ mt: 2 }}
-                        >
-                            {USER_MESSAGES.EMPTY_STATE}
-                        </Typography>
-
-                        <Typography color="text.secondary">
-                            {USER_MESSAGES.EMPTY_STATE_DESCRIPTION}
-                        </Typography>
-                    </Box>
-                )}
+                <UserList
+                    users={users}
+                    loading={loading}
+                    error={error}
+                />
             </Paper>
             <CreateUserDialog
                 open={dialogOpen}
