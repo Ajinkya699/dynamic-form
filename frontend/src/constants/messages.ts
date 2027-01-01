@@ -13,6 +13,9 @@ export const USER_MESSAGES = {
     ROLE_LABEL: "Role",
     CANCEL: "Cancel",
     CREATE: "Create User",
+    ID: "Id",
+    CREATEDAT:"Created At"
+
 };
 
 export const GENERAL={

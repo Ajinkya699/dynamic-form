@@ -8,6 +8,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class A0001Service {
 
@@ -43,5 +45,20 @@ public class A0001Service {
                 savedUser.getRole(),
                 savedUser.getCreatedAt()
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<A0001Response> getAllUsers() {
+
+        return userRepository.findAll()
+                .stream()
+                .map(user -> new A0001Response(
+                        user.getId(),
+                        user.getName(),
+                        user.getEmail(),
+                        user.getRole(),
+                        user.getCreatedAt()
+                ))
+                .toList();
     }
 }
