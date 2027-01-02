@@ -1,6 +1,7 @@
 package com.dynamicform.userservice.service;
 
 import com.dynamicform.userservice.dto.request.A0001Request;
+import com.dynamicform.userservice.dto.request.A0001UpdateRequest;
 import com.dynamicform.userservice.dto.response.A0001Response;
 import com.dynamicform.userservice.entity.A0001;
 import com.dynamicform.userservice.repository.A0001Repository;
@@ -60,5 +61,57 @@ public class A0001Service {
                         user.getCreatedAt()
                 ))
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public A0001Response getUserById(Long id) {
+
+        A0001 user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return new A0001Response(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole(),
+                user.getCreatedAt()
+        );
+    }
+
+    @Transactional
+    public A0001Response updateUser(Long id, A0001UpdateRequest request) {
+
+        A0001 user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        userRepository.findByEmail(request.getEmail())
+                .ifPresent(existingUser -> {
+                    if (!existingUser.getId().equals(id)) {
+                        throw new RuntimeException("Email already registered");
+                    }
+                });
+
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        user.setRole(request.getRole());
+
+        A0001 updatedUser = userRepository.save(user);
+
+        return new A0001Response(
+                updatedUser.getId(),
+                updatedUser.getName(),
+                updatedUser.getEmail(),
+                updatedUser.getRole(),
+                updatedUser.getCreatedAt()
+        );
+    }
+
+    @Transactional
+    public void deleteUser(Long id) {
+
+        A0001 user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        userRepository.delete(user);
     }
 }

@@ -6,6 +6,8 @@ export const USER_MESSAGES = {
     LOADING: "Loading users...",
     CREATE_ERROR: "Failed to create user",
     DIALOG_TITLE: "Create User",
+    DIALOG_TITLE_EDIT: "Edit User",
+
 
     NAME_LABEL: "Name",
     EMAIL_LABEL: "Email",
@@ -14,11 +16,16 @@ export const USER_MESSAGES = {
     CANCEL: "Cancel",
     CREATE: "Create User",
     ID: "Id",
-    CREATEDAT:"Created At"
+    CREATEDAT:"Created At",
+    ACTIONS:"Action"
 
 };
 
 export const GENERAL={
     DYNAMIC: "Dynamic Form",
-    LOGIN:"Login"
+    LOGIN:"Login",
+    EDIT:"Edit",
+    DELETE:"DELETE",
+    CANCEL:"Cancel",
+    DELETE_CONFIRM:"Are you sure you want to delete?"
 }
