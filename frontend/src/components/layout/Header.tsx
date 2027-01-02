@@ -5,11 +5,23 @@ import {
   Box,
   IconButton,
   Avatar,
+  Button
 } from "@mui/material";
 
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
 
 function Header() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const handleLogout = () => {
+
+    logout();
+
+    navigate("/login", { replace: true });
+
+  };
   return (
     <AppBar
       position="fixed"
@@ -33,6 +45,11 @@ function Header() {
               <AccountCircleIcon />
             </Avatar>
           </IconButton>
+          <Button color="error" onClick={handleLogout}>
+
+            Logout
+
+          </Button>
         </Box>
       </Toolbar>
     </AppBar>
